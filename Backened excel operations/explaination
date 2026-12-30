@@ -1,0 +1,197 @@
+## Excel Database – Workbook Structure
+
+The RiceFlow database was designed using Microsoft Excel and connected to Google AppSheet as the application's data source.
+
+The workbook contains seven interconnected sheets. Each sheet is responsible for maintaining a specific part of the rice shop's business operations.
+
+### 1. Customers
+
+This sheet stores the master information of customers who purchase rice from the shop.
+
+Columns include:
+- Customer_ID
+- Customer_Name
+- Mobile_Number
+- Village
+- Customer_Type
+- Opening_Balance
+- Credit_Limit
+- Status
+- Created_Date
+- Customer_Display
+- Total_Purchases
+- Total_Payments
+- Outstanding_Balance
+- Credit_Alert
+
+Purpose:
+- Maintains customer information in one place.
+- Identifies retail and wholesale customers.
+- Tracks total purchases and payments.
+- Calculates customer-wise outstanding balances.
+- Highlights customers with high outstanding balances.
+
+### 2. Rice_Items
+
+This sheet maintains the rice products available in the shop.
+
+Columns include:
+- Rice_ID
+- Rice_Name
+- Bag_Weight_KG
+- Price_Per_KG
+- Status
+- Rice_Display
+
+Purpose:
+- Maintains rice product details.
+- Stores bag weight and price information.
+- Provides a central product list for purchase entries.
+
+### 3. Purchases
+
+This sheet records rice purchases made by individual customers.
+
+Columns include:
+- Purchase_ID
+- Purchase_Date
+- Customer_ID
+- Rice_ID
+- Quantity_Bags
+- Bag_Weight_KG
+- Price_Per_KG
+- Total_Weight_KG
+- Total_Amount
+- Recorded_By
+
+Purpose:
+- Records each customer's purchase transactions.
+- Connects purchases with customer and rice item records.
+- Calculates total weight based on the number of bags and bag weight.
+- Calculates the total purchase amount.
+- Provides the purchase information required for outstanding balance calculations.
+
+### 4. Payments
+
+This sheet maintains the payment transactions received from customers.
+
+Columns include:
+- Payment_ID
+- Payment_Date
+- Customer_ID
+- Amount
+- Payment_Method
+- Received_By
+- Village
+- Reference_Number
+- Notes
+
+Purpose:
+- Records customer payments.
+- Maintains payment dates and methods.
+- Tracks payments received by different people.
+- Maintains payment history for each customer.
+- Supports tracking of partial payments.
+
+### 5. Collector_Records
+
+This sheet records payments collected by the field collector when visiting nearby villages.
+
+Columns include:
+- Collection_ID
+- Collection_Date
+- Customer_ID
+- Village
+- Amount_Collected
+- Payment_Method
+- Collector_Name
+- Customer_Confirmation
+- Notes
+
+Purpose:
+- Maintains collection details separately from shop records.
+- Records customer payments received by the collector.
+- Tracks the collection amount, date and customer confirmation.
+- Provides the information required for reconciliation.
+
+### 6. Shop_Records
+
+This sheet maintains the payment entries recorded by the shop after receiving collection information from the collector.
+
+Columns include:
+- Shop_Record_ID
+- Entry_Date
+- Collection_ID
+- Customer_ID
+- Amount_Recorded
+- Payment_Method
+- Recorded_By
+- Notes
+
+Purpose:
+- Maintains the shop-side record of collected payments.
+- Links shop entries with the corresponding collector records.
+- Helps identify differences between the collector's notebook and the shop's records.
+
+### 7. Reconciliation
+
+This sheet compares the payment information maintained by the collector with the corresponding shop-side records.
+
+Columns include:
+- Reconciliation_ID
+- Collection_ID
+- Customer_ID
+- Collector_Amount
+- Shop_Amount
+- Difference
+- Reconciliation_Status
+- Checked_Date
+- Checked_By
+- Remarks
+
+Purpose:
+- Compares collector-reported amounts with shop-recorded amounts.
+- Calculates the difference between the two records.
+- Identifies matched, pending and mismatched transactions.
+- Maintains reconciliation status for verification.
+
+The reconciliation status is visually highlighted:
+- Green – Matched
+- Yellow – Pending
+- Red – Mismatch
+
+## End-to-End Workbook Workflow
+
+The workbook follows this business process:
+
+1. Customer information is entered into the Customers sheet.
+2. Available rice products and their prices are maintained in Rice_Items.
+3. When a customer purchases rice, the transaction is recorded in Purchases.
+4. Customer payments are recorded in Payments.
+5. When the field collector collects outstanding payments from customers, the details are entered into Collector_Records.
+6. After the collector returns, the shop records the corresponding collection in Shop_Records.
+7. The Reconciliation sheet compares both records and identifies whether the amounts match.
+8. Customer purchase and payment information supports the calculation of outstanding balances.
+9. Customers with high outstanding balances are highlighted through the Credit_Alert field.
+
+## Database Design and Application Integration
+
+The workbook acts as the central data source for the RiceFlow application.
+
+Google AppSheet is connected to all seven Excel sheets, allowing users to work with customer details, purchases, payments, collections and reconciliation records through a mobile application.
+
+The database structure separates customer information, product details, purchase transactions, payment transactions and collection verification, making the records easier to maintain and review.
+
+## Overall Outcome
+
+The workbook transforms the rice shop's manual record-keeping process into a structured digital database.
+
+It provides a systematic way to:
+- Maintain customer and product information.
+- Record purchases and payments.
+- Track outstanding balances.
+- Maintain collector and shop-side records.
+- Compare collection transactions.
+- Identify high outstanding balances and reconciliation differences.
+
+This Excel workbook forms the data foundation of the RiceFlow prototype.
